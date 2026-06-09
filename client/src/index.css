@@ -1,0 +1,824 @@
+/*==========================
+home section with video background and custom cursor
+==========================*/
+
+/* Reset */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Home Section */
+.home{
+  position:relative;
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg, #6b21a8, #7dd3fc); /* gradient baki page */
+  padding:50px 20px;
+  overflow:hidden;
+}
+
+/* Video container same size as content */
+.video-container{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  max-width:900px;
+  border-radius:25px;
+  overflow:hidden;
+  z-index:0;
+  aspect-ratio:16/9; /* maintain ratio */
+}
+
+/* Video Background */
+.home-video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* Overlay inside video */
+.overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+ 
+  z-index:1;
+}
+
+/* Content Box matches video-container */
+.home-content{
+  position:absolute; /* align exactly on top of video */
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  max-width:900px;
+  aspect-ratio:16/9;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+ 
+  border:2px solid rgba(255,255,255,0.4);
+ 
+  border-radius:25px;
+  text-align:center;
+  color:white;
+  z-index:2;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  padding:40px;
+}
+
+/* Heading */
+.home-content h1{
+  font-size:2.5rem;
+  margin-bottom:15px;
+  color:#ff5bb5; /* baby pink */
+}
+
+/* Paragraph */
+.home-content p{
+  font-size:1.2rem;
+  margin-bottom:20px;
+  color:#e0f2fe; /* sky blue */
+  line-height:1.5;
+}
+
+/* Button */
+.home-btn{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#c084fc,#7dd3fc,#f9a8d4);
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.home-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px rgba(255, 255, 255, 0.171);
+}
+
+/* Responsive Adjustments */
+/* ==========================
+TABLET FIX
+========================== */
+@media (max-width:768px){
+
+  .video-container,
+  .home-content{
+    width:95%;
+    aspect-ratio:auto; /* 🔥 allow flexible height */
+    height:300px; /* control height */
+  }
+
+  .home-content{
+    padding:25px;
+  }
+
+  .home-content h1{
+    font-size:1.8rem;
+  }
+
+  .home-content p{
+    font-size:1rem;
+  }
+}
+
+/* ==========================
+MOBILE FIX (MAIN)
+========================== */
+@media (max-width:480px){
+
+  .video-container,
+  .home-content{
+    width:95%;
+    aspect-ratio:auto; /* 🔥 important */
+    height:220px; /* smaller height for phone */
+    border-radius:15px;
+  }
+
+  .home-video{
+    object-fit:cover; /* keep it filled properly */
+  }
+
+  .home-content{
+    padding:15px;
+  }
+
+  .home-content h1{
+    font-size:1.3rem;
+    margin-bottom:8px;
+  }
+
+  .home-content p{
+    font-size:0.85rem;
+    margin-bottom:10px;
+  }
+
+  .home-btn{
+    padding:8px 16px;
+    font-size:0.8rem;
+  }
+}
+/* Additional styles for the rest of the app can go here */
+/*===========================
+Navbar
+===========================*/
+
+
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+  background: linear-gradient(135deg, #6b21a8, #7dd3fc); /* gradient background */
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 30px;
+  height: 70px;
+}
+
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fd7ec4; /* baby pink */
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+}
+
+.nav-links li a {
+  color: #e0f2fe; /* sky blue */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-links li a:hover {
+  background: rgba(255, 255, 255, 0.274);
+  color: #fc7dc3;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #f9a8d4;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Side menu */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -300px;
+  width: 300px;
+  height: 100vh;
+  background: linear-gradient(180deg, #6b21a8, #7dd3fc);
+  backdrop-filter: blur(12px);
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+  transition: right 0.3s ease;
+  z-index: 998;
+  padding-top: 80px;
+}
+
+.side-menu.open {
+  right: 0;
+}
+
+.side-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding-left: 20px;
+}
+
+.side-menu ul li a {
+  color: #e0f2fe;
+  font-size: 1.2rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.side-menu ul li a:hover {
+  color: #f9a8d4;
+  text-shadow: 0 0 10px #f9a8d4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+/*===========================
+Footer
+===========================*/
+/* Footer */
+.footer {
+  background: linear-gradient(135deg, #6b21a8, #7dd3fc); /* purple → sky blue */
+  color: #fff;
+  padding: 60px 20px 20px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-logo h2 {
+  font-size: 1.8rem;
+  color: #f9a8d4; /* baby pink */
+  margin-bottom: 10px;
+}
+
+.footer-logo p {
+  color: #e0f2fe; /* sky blue */
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.footer-links ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links ul li a {
+  color: #e0f2fe;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #f9a8d4;
+  text-shadow: 0 0 10px #f9a8d4;
+}
+
+.footer-social {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.footer-social a {
+  color: #f9a8d4;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: #fff;
+  transform: scale(1.2);
+  text-shadow: 0 0 15px #f9a8d4;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #e0f2fe;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-links ul {
+    align-items: center;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+}
+
+/*=============================
+About Page with Video Cards
+=============================*/
+
+.about-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #6b21a8, #7dd3fc, #f9a8d4); /* purple → sky blue → pink */
+}
+
+/* Video behind */
+.about-video-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 900px;
+  aspect-ratio: 16/9;
+  border-radius: 25px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.about-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-overlay {
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index: 1;
+}
+
+/* Single Glass Card */
+.about-glass-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 900px;
+  aspect-ratio: 16/9; /* same as video */
+  border-radius: 25px;
+  border: 2px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  color: white;
+  z-index: 2;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* Headings */
+.about-glass-card h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #ff5bb5;
+}
+
+.about-glass-card h2 {
+  font-size: 1.8rem;
+  margin-top: 20px;
+  margin-bottom: 15px;
+  color: #f9a8d4;
+}
+
+/* Paragraphs */
+.about-glass-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .about-glass-card {
+    padding: 30px;
+  }
+  .about-glass-card h1 {
+    font-size: 2rem;
+  }
+  .about-glass-card h2 {
+    font-size: 1.5rem;
+  }
+  .about-glass-card p {
+    font-size: 0.95rem;
+  }
+}
+
+@media(max-width:480px){
+  .about-glass-card {
+    padding: 20px;
+  }
+  .about-glass-card h1 {
+    font-size: 1.6rem;
+  }
+  .about-glass-card h2 {
+    font-size: 1.3rem;
+  }
+  .about-glass-card p {
+    font-size: 0.9rem;
+  }
+}
+/* ===============================
+Notes Page
+=============================== */
+.notes-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #6b21a8, #7dd3fc, #f9a8d4); /* purple → sky blue → pink */
+  font-family: 'Poppins', sans-serif;
+  color: white;
+}
+
+/* Page Title */
+.notes-title {
+  font-size: 2.8rem;
+  margin-bottom: 50px;
+  color: #ff5bb5;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+/* Grid container for years / semesters / notes */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  width: 90%;
+  max-width: 1000px;
+  margin-bottom: 40px;
+}
+
+/* Each Box (year / semester / note) */
+.notes-box {
+  background: linear-gradient( rgba(0, 0, 0, 0.267), rgba(65, 64, 64, 0.452) ,rgba(0, 0, 0, 0.274));
+  backdrop-filter: blur(60px);
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 2px solid rgba(255, 255, 255, 0.979);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.notes-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+  background: rgba(255,255,255,0.08);
+  color: #ff5bb5;
+}
+
+/* Back button */
+.back-btn {
+  margin-bottom: 30px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #c084fc, #7dd3fc, #f9a8d4);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+/* --- PREMIUM TYPOGRAPHY LINKS --- */
+
+.notes-box ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 2rem;
+  text-align: left; /* Aligning left feels more professional for lists */
+}
+
+.notes-box li {
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+.notes-box li a {
+  /* Font Styling */
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;         /* Extra bold for that punchy look */
+  font-size: 1.1rem;
+  color: #ffffff !important; /* Force pure white */
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  
+  /* Layout */
+  display: inline-block;
+  position: relative;
+  transition: all 0.3s ease;
+  padding-bottom: 4px;
+}
+
+/* The Animated Modern Underline */
+.notes-box li a::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to right, #60a5fa, #a78bfa); /* Your blue-to-purple theme */
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+/* Hover Effects */
+.notes-box li a:hover {
+  transform: translateY(-2px); /* Slight lift */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); /* Soft white glow */
+}
+
+.notes-box li a:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Styling for non-link text (if any) */
+.notes-box li {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+/* Optional: Add a subtle arrow that appears on hover */
+.notes-box li a::before {
+  content: "→";
+  position: absolute;
+  left: -20px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  color: #60a5fa;
+}
+
+.notes-box li a:hover::before {
+  opacity: 1;
+  left: -25px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .notes-title {
+    font-size: 2rem;
+  }
+
+  .notes-box {
+    font-size: 1rem;
+    padding: 20px;
+  }
+
+  .back-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+@media(max-width:480px){
+  .notes-title {
+    font-size: 1.6rem;
+  }
+
+  .notes-box {
+    font-size: 0.95rem;
+    padding: 18px;
+  }
+
+  .back-btn {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+  }
+}
+/*==============================
+contact page
+==============================*/
+
+/* Page gradient */
+/* ---------- Page Layout ---------- */
+
+.contact-page{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 20px;
+  position:relative;
+   background: linear-gradient(135deg, #c084fc, #7dd3fc, #f9a8d4);
+}
+
+/* ---------- Form Container ---------- */
+
+.contact-container{
+  position:relative;
+  width:100%;
+  max-width:500px;
+  border-radius:15px;
+  overflow:hidden;
+  backdrop-filter: blur(10px);
+}
+
+/* ---------- Video Background ---------- */
+
+.contact-form-video{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  top:0;
+  left:0;
+  z-index:1;
+}
+
+/* ---------- Dark Overlay ---------- */
+
+.contact-form-overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.65);
+  z-index:2;
+}
+
+/* ---------- Form Content ---------- */
+
+.contact-form-content{
+  position:relative;
+  z-index:3;
+  padding:40px;
+  color:white;
+  text-align:center;
+}
+
+.contact-form-content h1{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+.contact-intro{
+  font-size:0.9rem;
+  opacity:0.8;
+  margin-bottom:25px;
+}
+
+/* ---------- Form Layout ---------- */
+
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.form-group{
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+}
+
+.form-group label{
+  font-size:0.85rem;
+  margin-bottom:5px;
+}
+
+/* ---------- Inputs ---------- */
+
+.form-group input,
+.form-group select{
+  padding:10px;
+  border-radius:6px;
+  border:none;
+  outline:none;
+  font-size:0.9rem;
+}
+
+/* ---------- Button ---------- */
+
+.contact-btn{
+  margin-top:10px;
+  padding:12px;
+  border:none;
+  border-radius:6px;
+  background:#4f46e5;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.contact-btn:hover{
+  background:#6366f1;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width:600px){
+
+.contact-form-content{
+  padding:25px;
+}
+
+.contact-form-content h1{
+  font-size:1.6rem;
+}
+
+}
